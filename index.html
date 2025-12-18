@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BioFusion | Medical Information</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{font-family:Arial,sans-serif;background:#f4f8fb;margin:0}
+header{background:#0a6ebd;color:#fff;text-align:center;padding:15px}
+section{padding:20px}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{border:1px solid #ccc;padding:8px;font-size:13px}
+th{background:#e8f1fb}
+tr:nth-child(even){background:#f9f9f9}
+.warning{background:#fff3cd;border-left:6px solid #ff9800;padding:15px;margin-top:20px}
+input,select{padding:8px;margin:5px;width:250px}
+footer{background:#0a6ebd;color:#fff;text-align:center;padding:10px;margin-top:30px}
+</style>
+
+<script>
+function filterTable(){
+  let input=document.getElementById("search").value.toLowerCase();
+  let category=document.getElementById("category").value;
+  let rows=document.querySelectorAll("tbody tr");
+
+  rows.forEach(row=>{
+    let text=row.innerText.toLowerCase();
+    let cat=row.getAttribute("data-category");
+    row.style.display =
+      (text.includes(input) && (category==="All" || category===cat))
+      ? "" : "none";
+  });
+}
+</script>
+</head>
+
+<body>
+
+<header>
+<h1>BioFusion</h1>
+<p>Educational Medical Information Platform</p>
+</header>
+
+<section>
+<h2>💊 Medicine Information (200 Medicines)</h2>
+
+<input id="search" onkeyup="filterTable()" placeholder="Search medicine or use">
+<select id="category" onchange="filterTable()">
+<option>All</option>
+<option>Pain</option>
+<option>Antibiotic</option>
+<option>Allergy</option>
+<option>Gastric</option>
+<option>Diabetes</option>
+<option>BP</option>
+<option>Vitamin</option>
+<option>Cough</option>
+<option>Antifungal</option>
+<option>Antiviral</option>
+</select>
+
+<table>
+</tbody>
+<tr>
+<th>No</th>
+<th>Medicine Name</th>
+<th>Type</th>
+<th>Uses</th>
+<th>Composition</th>
+<th>Common Side Effects</th>
+<th>Warnings / Precautions</th>
+</tr>
+
+<tr><td>1</td><td>Paracetamol</td><td>Tablet</td><td>Fever, mild pain</td><td>Paracetamol</td><td>Nausea</td><td>Avoid overdose</td></tr>
+<tr><td>2</td><td>Ibuprofen</td><td>Tablet</td><td>Pain, inflammation</td><td>Ibuprofen</td><td>Acidity</td><td>After food</td></tr>
+<tr><td>3</td><td>Aspirin</td><td>Tablet</td><td>Pain, fever</td><td>Acetylsalicylic acid</td><td>Stomach irritation</td><td>Avoid ulcers</td></tr>
+<tr><td>4</td><td>Diclofenac</td><td>Tablet</td><td>Joint pain</td><td>Diclofenac sodium</td><td>Heartburn</td><td>Short-term use</td></tr>
+<tr><td>5</td><td>Naproxen</td><td>Tablet</td><td>Muscle pain</td><td>Naproxen</td><td>Dizziness</td><td>Doctor advice</td></tr>
+
+<tr><td>6</td><td>Amoxicillin</td><td>Capsule</td><td>Bacterial infections</td><td>Amoxicillin</td><td>Diarrhea</td><td>Prescription required</td></tr>
+<tr><td>7</td><td>Azithromycin</td><td>Tablet</td><td>Bacterial infections</td><td>Azithromycin</td><td>Nausea</td><td>Complete course</td></tr>
+<tr><td>8</td><td>Ciprofloxacin</td><td>Tablet</td><td>UTI, infections</td><td>Ciprofloxacin</td><td>Dizziness</td><td>Avoid misuse</td></tr>
+<tr><td>9</td><td>Doxycycline</td><td>Capsule</td><td>Infections</td><td>Doxycycline</td><td>Photosensitivity</td><td>Avoid sunlight</td></tr>
+<tr><td>10</td><td>Cefixime</td><td>Tablet</td><td>Bacterial infections</td><td>Cefixime</td><td>Loose motion</td><td>Doctor advice</td></tr>
+
+<tr><td>11</td><td>Cetirizine</td><td>Tablet</td><td>Allergy</td><td>Cetirizine</td><td>Drowsiness</td><td>Avoid driving</td></tr>
+<tr><td>12</td><td>Loratadine</td><td>Tablet</td><td>Allergy</td><td>Loratadine</td><td>Headache</td><td>Consult doctor</td></tr>
+<tr><td>13</td><td>Levocetirizine</td><td>Tablet</td><td>Allergy</td><td>Levocetirizine</td><td>Drowsy</td><td>Avoid alcohol</td></tr>
+<tr><td>14</td><td>Montelukast</td><td>Tablet</td><td>Asthma, allergy</td><td>Montelukast</td><td>Headache</td><td>Medical advice</td></tr>
+<tr><td>15</td><td>Fexofenadine</td><td>Tablet</td><td>Allergy</td><td>Fexofenadine</td><td>Nausea</td><td>Doctor advice</td></tr>
+
+<tr><td>16</td><td>Omeprazole</td><td>Tablet</td><td>Acidity</td><td>Omeprazole</td><td>Nausea</td><td>Short-term use</td></tr>
+<tr><td>17</td><td>Pantoprazole</td><td>Tablet</td><td>GERD</td><td>Pantoprazole</td><td>Headache</td><td>Before meals</td></tr>
+<tr><td>18</td><td>Rabeprazole</td><td>Tablet</td><td>Acidity</td><td>Rabeprazole</td><td>Dizziness</td><td>Doctor advice</td></tr>
+<tr><td>19</td><td>Ranitidine</td><td>Tablet</td><td>Acidity</td><td>Ranitidine</td><td>Fatigue</td><td>Medical advice</td></tr>
+<tr><td>20</td><td>Famotidine</td><td>Tablet</td><td>Acidity</td><td>Famotidine</td><td>Headache</td><td>Consult doctor</td></tr>
+
+<tr><td>21</td><td>Metformin</td><td>Tablet</td><td>Diabetes</td><td>Metformin</td><td>Stomach upset</td><td>Monitor sugar</td></tr>
+<tr><td>22</td><td>Glibenclamide</td><td>Tablet</td><td>Diabetes</td><td>Glibenclamide</td><td>Low sugar</td><td>Doctor advice</td></tr>
+<tr><td>23</td><td>Glimepiride</td><td>Tablet</td><td>Diabetes</td><td>Glimepiride</td><td>Dizziness</td><td>Monitor glucose</td></tr>
+<tr><td>24</td><td>Sitagliptin</td><td>Tablet</td><td>Diabetes</td><td>Sitagliptin</td><td>Headache</td><td>Doctor advice</td></tr>
+<tr><td>25</td><td>Insulin</td><td>Injection</td><td>Diabetes</td><td>Insulin</td><td>Low sugar</td><td>Medical supervision</td></tr>
+
+<tr><td>26</td><td>Amlodipine</td><td>Tablet</td><td>High BP</td><td>Amlodipine</td><td>Swelling</td><td>Monitor BP</td></tr>
+<tr><td>27</td><td>Losartan</td><td>Tablet</td><td>High BP</td><td>Losartan</td><td>Dizziness</td><td>Doctor advice</td></tr>
+<tr><td>28</td><td>Atenolol</td><td>Tablet</td><td>High BP</td><td>Atenolol</td><td>Fatigue</td><td>Do not stop suddenly</td></tr>
+<tr><td>29</td><td>Metoprolol</td><td>Tablet</td><td>High BP</td><td>Metoprolol</td><td>Weakness</td><td>Medical advice</td></tr>
+<tr><td>30</td><td>Ramipril</td><td>Tablet</td><td>High BP</td><td>Ramipril</td><td>Cough</td><td>Doctor advice</td></tr>
+
+<tr><td>31</td><td>Atorvastatin</td><td>Tablet</td><td>High cholesterol</td><td>Atorvastatin</td><td>Muscle pain</td><td>Liver caution</td></tr>
+<tr><td>32</td><td>Rosuvastatin</td><td>Tablet</td><td>Cholesterol</td><td>Rosuvastatin</td><td>Headache</td><td>Doctor monitoring</td></tr>
+<tr><td>33</td><td>Clopidogrel</td><td>Tablet</td><td>Blood thinner</td><td>Clopidogrel</td><td>Bleeding risk</td><td>Avoid injury</td></tr>
+<tr><td>34</td><td>Nitroglycerin</td><td>Tablet</td><td>Chest pain</td><td>Nitroglycerin</td><td>Headache</td><td>Medical supervision</td></tr>
+<tr><td>35</td><td>Digoxin</td><td>Tablet</td><td>Heart failure</td><td>Digoxin</td><td>Nausea</td><td>Monitor levels</td></tr>
+
+<tr><td>36</td><td>Salbutamol</td><td>Inhaler</td><td>Asthma</td><td>Salbutamol</td><td>Tremors</td><td>Proper technique</td></tr>
+<tr><td>37</td><td>Budesonide</td><td>Inhaler</td><td>Asthma</td><td>Budesonide</td><td>Throat irritation</td><td>Rinse mouth</td></tr>
+<tr><td>38</td><td>Theophylline</td><td>Tablet</td><td>Breathing disorders</td><td>Theophylline</td><td>Nausea</td><td>Monitor levels</td></tr>
+<tr><td>39</td><td>Dextromethorphan</td><td>Syrup</td><td>Cough</td><td>Dextromethorphan</td><td>Drowsiness</td><td>Avoid overdose</td></tr>
+<tr><td>40</td><td>Ambroxol</td><td>Syrup</td><td>Cough</td><td>Ambroxol</td><td>Stomach upset</td><td>Doctor advice</td></tr>
+
+<tr><td>41</td><td>Vitamin A</td><td>Capsule</td><td>Deficiency</td><td>Retinol</td><td>Nausea</td><td>Avoid excess</td></tr>
+<tr><td>42</td><td>Vitamin B1</td><td>Tablet</td><td>Nerve health</td><td>Thiamine</td><td>Rare</td><td>Doctor advice</td></tr>
+<tr><td>43</td><td>Vitamin B12</td><td>Tablet</td><td>Anemia</td><td>Cobalamin</td><td>Rare</td><td>Medical advice</td></tr>
+<tr><td>44</td><td>Vitamin C</td><td>Tablet</td><td>Immunity</td><td>Ascorbic acid</td><td>Acidity</td><td>Limit dose</td></tr>
+<tr><td>45</td><td>Vitamin D3</td><td>Capsule</td><td>Bone health</td><td>Cholecalciferol</td><td>Nausea</td><td>Monitor levels</td></tr>
+
+<tr><td>46</td><td>Calcium Carbonate</td><td>Tablet</td><td>Bone strength</td><td>Calcium carbonate</td><td>Constipation</td><td>Doctor advice</td></tr>
+<tr><td>47</td><td>Iron Folic Acid</td><td>Tablet</td><td>Anemia</td><td>Iron + Folic acid</td><td>Nausea</td><td>Avoid overdose</td></tr>
+<tr><td>48</td><td>Zinc Sulphate</td><td>Tablet</td><td>Immunity</td><td>Zinc sulphate</td><td>Nausea</td><td>Limit use</td></tr>
+<tr><td>49</td><td>ORS</td><td>Powder</td><td>Dehydration</td><td>Electrolytes</td><td>Rare</td><td>Use fresh solution</td></tr>
+<tr><td>50</td><td>Lactulose</td><td>Syrup</td><td>Constipation</td><td>Lactulose</td><td>Bloating</td><td>Hydration needed</td></tr>
+
+<tr><td>51</td><td>Bisacodyl</td><td>Tablet</td><td>Constipation</td><td>Bisacodyl</td><td>Abdominal cramps</td><td>Short-term use</td></tr>
+<tr><td>52</td><td>Senna</td><td>Tablet</td><td>Constipation</td><td>Sennosides</td><td>Stomach pain</td><td>Avoid long-term use</td></tr>
+<tr><td>53</td><td>Loperamide</td><td>Capsule</td><td>Diarrhea</td><td>Loperamide</td><td>Constipation</td><td>Do not overuse</td></tr>
+<tr><td>54</td><td>Domperidone</td><td>Tablet</td><td>Nausea</td><td>Domperidone</td><td>Dry mouth</td><td>Doctor advice</td></tr>
+<tr><td>55</td><td>Ondansetron</td><td>Tablet</td><td>Vomiting</td><td>Ondansetron</td><td>Headache</td><td>Medical advice</td></tr>
+
+<tr><td>56</td><td>Metoclopramide</td><td>Tablet</td><td>Nausea</td><td>Metoclopramide</td><td>Drowsiness</td><td>Avoid driving</td></tr>
+<tr><td>57</td><td>Albendazole</td><td>Tablet</td><td>Worm infection</td><td>Albendazole</td><td>Nausea</td><td>Doctor advice</td></tr>
+<tr><td>58</td><td>Mebendazole</td><td>Tablet</td><td>Worm infection</td><td>Mebendazole</td><td>Stomach pain</td><td>Medical advice</td></tr>
+<tr><td>59</td><td>Chloroquine</td><td>Tablet</td><td>Malaria</td><td>Chloroquine</td><td>Itching</td><td>Doctor supervision</td></tr>
+<tr><td>60</td><td>Hydroxychloroquine</td><td>Tablet</td><td>Autoimmune disorders</td><td>Hydroxychloroquine</td><td>Vision issues</td><td>Eye check required</td></tr>
+
+<tr><td>61</td><td>Terbutaline</td><td>Tablet</td><td>Asthma</td><td>Terbutaline</td><td>Palpitations</td><td>Doctor advice</td></tr>
+<tr><td>62</td><td>Beclomethasone</td><td>Inhaler</td><td>Asthma</td><td>Beclomethasone</td><td>Throat irritation</td><td>Rinse mouth</td></tr>
+<tr><td>63</td><td>Ipratropium</td><td>Inhaler</td><td>Breathing issues</td><td>Ipratropium</td><td>Dry mouth</td><td>Medical advice</td></tr>
+<tr><td>64</td><td>Guaifenesin</td><td>Syrup</td><td>Cough</td><td>Guaifenesin</td><td>Nausea</td><td>Hydration needed</td></tr>
+<tr><td>65</td><td>Bromhexine</td><td>Syrup</td><td>Cough</td><td>Bromhexine</td><td>Stomach upset</td><td>Doctor advice</td></tr>
+
+<tr><td>66</td><td>Chlorpheniramine</td><td>Tablet</td><td>Cold, allergy</td><td>Chlorpheniramine</td><td>Drowsiness</td><td>Avoid driving</td></tr>
+<tr><td>67</td><td>Phenylephrine</td><td>Tablet</td><td>Nasal congestion</td><td>Phenylephrine</td><td>Raised BP</td><td>BP patients caution</td></tr>
+<tr><td>68</td><td>Pseudoephedrine</td><td>Tablet</td><td>Blocked nose</td><td>Pseudoephedrine</td><td>Restlessness</td><td>Medical advice</td></tr>
+<tr><td>69</td><td>Xylometazoline</td><td>Nasal spray</td><td>Nasal congestion</td><td>Xylometazoline</td><td>Nasal irritation</td><td>Short-term use</td></tr>
+<tr><td>70</td><td>Oxymetazoline</td><td>Nasal spray</td><td>Nasal congestion</td><td>Oxymetazoline</td><td>Dryness</td><td>Short-term only</td></tr>
+
+<tr><td>71</td><td>Fluconazole</td><td>Tablet</td><td>Fungal infection</td><td>Fluconazole</td><td>Nausea</td><td>Liver caution</td></tr>
+<tr><td>72</td><td>Itraconazole</td><td>Capsule</td><td>Fungal infection</td><td>Itraconazole</td><td>Stomach upset</td><td>Doctor advice</td></tr>
+<tr><td>73</td><td>Ketoconazole</td><td>Tablet</td><td>Fungal infection</td><td>Ketoconazole</td><td>Hair loss</td><td>Liver monitoring</td></tr>
+<tr><td>74</td><td>Clotrimazole</td><td>Cream</td><td>Skin fungal infection</td><td>Clotrimazole</td><td>Skin irritation</td><td>External use only</td></tr>
+<tr><td>75</td><td>Miconazole</td><td>Cream</td><td>Fungal infection</td><td>Miconazole</td><td>Burning sensation</td><td>External use</td></tr>
+
+<tr><td>76</td><td>Acyclovir</td><td>Tablet</td><td>Viral infections</td><td>Acyclovir</td><td>Headache</td><td>Hydration needed</td></tr>
+<tr><td>77</td><td>Oseltamivir</td><td>Capsule</td><td>Influenza</td><td>Oseltamivir</td><td>Nausea</td><td>Doctor advice</td></tr>
+<tr><td>78</td><td>Valacyclovir</td><td>Tablet</td><td>Viral infections</td><td>Valacyclovir</td><td>Dizziness</td><td>Medical advice</td></tr>
+<tr><td>79</td><td>Ribavirin</td><td>Tablet</td><td>Viral infection</td><td>Ribavirin</td><td>Anemia</td><td>Strict supervision</td></tr>
+<tr><td>80</td><td>Nevirapine</td><td>Tablet</td><td>HIV infection</td><td>Nevirapine</td><td>Rash</td><td>Medical supervision</td></tr>
+
+<tr><td>81</td><td>Levodopa</td><td>Tablet</td><td>Parkinson’s disease</td><td>Levodopa</td><td>Nausea</td><td>Doctor advice</td></tr>
+<tr><td>82</td><td>Carbidopa</td><td>Tablet</td><td>Parkinson’s disease</td><td>Carbidopa</td><td>Dizziness</td><td>Medical advice</td></tr>
+<tr><td>83</td><td>Phenytoin</td><td>Tablet</td><td>Epilepsy</td><td>Phenytoin</td><td>Gum swelling</td><td>Monitor levels</td></tr>
+<tr><td>84</td><td>Valproic Acid</td><td>Tablet</td><td>Seizures</td><td>Valproate</td><td>Weight gain</td><td>Liver monitoring</td></tr>
+<tr><td>85</td><td>Carbamazepine</td><td>Tablet</td><td>Seizures</td><td>Carbamazepine</td><td>Drowsiness</td><td>Blood tests needed</td></tr>
+
+<tr><td>86</td><td>Diazepam</td><td>Tablet</td><td>Anxiety</td><td>Diazepam</td><td>Drowsiness</td><td>Avoid dependence</td></tr>
+<tr><td>87</td><td>Lorazepam</td><td>Tablet</td><td>Anxiety</td><td>Lorazepam</td><td>Sleepiness</td><td>Short-term use</td></tr>
+<tr><td>88</td><td>Amitriptyline</td><td>Tablet</td><td>Depression</td><td>Amitriptyline</td><td>Dry mouth</td><td>Doctor supervision</td></tr>
+<tr><td>89</td><td>Fluoxetine</td><td>Tablet</td><td>Depression</td><td>Fluoxetine</td><td>Nausea</td><td>Medical advice</td></tr>
+<tr><td>90</td><td>Sertraline</td><td>Tablet</td><td>Depression</td><td>Sertraline</td><td>Insomnia</td><td>Doctor advice</td></tr>
+
+<tr><td>91</td><td>Prednisolone</td><td>Tablet</td><td>Inflammation</td><td>Prednisolone</td><td>Weight gain</td><td>Do not stop suddenly</td></tr>
+<tr><td>92</td><td>Dexamethasone</td><td>Tablet</td><td>Inflammation</td><td>Dexamethasone</td><td>High sugar</td><td>Doctor supervision</td></tr>
+<tr><td>93</td><td>Hydrocortisone</td><td>Cream</td><td>Skin inflammation</td><td>Hydrocortisone</td><td>Skin thinning</td><td>Short-term use</td></tr>
+<tr><td>94</td><td>Betamethasone</td><td>Cream</td><td>Skin disorders</td><td>Betamethasone</td><td>Skin irritation</td><td>External use only</td></tr>
+<tr><td>95</td><td>Mupirocin</td><td>Ointment</td><td>Skin infection</td><td>Mupirocin</td><td>Burning sensation</td><td>External use</td></tr>
+
+<tr><td>96</td><td>Povidone Iodine</td><td>Solution</td><td>Wound cleaning</td><td>Povidone iodine</td><td>Skin irritation</td><td>External use only</td></tr>
+<tr><td>97</td><td>Chlorhexidine</td><td>Solution</td><td>Antiseptic</td><td>Chlorhexidine</td><td>Dryness</td><td>External use</td></tr>
+<tr><td>98</td><td>Silver Sulfadiazine</td><td>Cream</td><td>Burns</td><td>Silver sulfadiazine</td><td>Skin discoloration</td><td>External use</td></tr>
+<tr><td>99</td><td>Lignocaine</td><td>Gel</td><td>Local anesthesia</td><td>Lidocaine</td><td>Numbness</td><td>Avoid excess</td></tr>
+<tr><td>100</td><td>Magnesium Hydroxide</td><td>Syrup</td><td>Constipation</td><td>Magnesium hydroxide</td><td>Diarrhea</td><td>Short-term use</td></tr>
+<tr><td>101</td><td>Metronidazole</td><td>Tablet</td><td>Amoebic infection</td><td>Metronidazole</td><td>Nausea</td><td>Avoid alcohol</td></tr>
+<tr><td>102</td><td>Tinidazole</td><td>Tablet</td><td>Parasitic infection</td><td>Tinidazole</td><td>Metallic taste</td><td>Avoid alcohol</td></tr>
+<tr><td>103</td><td>Clarithromycin</td><td>Tablet</td><td>Bacterial infection</td><td>Clarithromycin</td><td>Diarrhea</td><td>Doctor advice</td></tr>
+<tr><td>104</td><td>Linezolid</td><td>Tablet</td><td>Serious infections</td><td>Linezolid</td><td>Headache</td><td>Medical supervision</td></tr>
+<tr><td>105</td><td>Vancomycin</td><td>Injection</td><td>Severe infections</td><td>Vancomycin</td><td>Kidney issues</td><td>Hospital use</td></tr>
+
+<tr><td>106</td><td>Gentamicin</td><td>Injection</td><td>Bacterial infection</td><td>Gentamicin</td><td>Hearing issues</td><td>Monitor levels</td></tr>
+<tr><td>107</td><td>Amikacin</td><td>Injection</td><td>Bacterial infection</td><td>Amikacin</td><td>Kidney damage</td><td>Medical supervision</td></tr>
+<tr><td>108</td><td>Ceftriaxone</td><td>Injection</td><td>Severe infection</td><td>Ceftriaxone</td><td>Pain at site</td><td>Doctor use only</td></tr>
+<tr><td>109</td><td>Cefotaxime</td><td>Injection</td><td>Bacterial infection</td><td>Cefotaxime</td><td>Rash</td><td>Doctor advice</td></tr>
+<tr><td>110</td><td>Piperacillin</td><td>Injection</td><td>Serious infection</td><td>Piperacillin</td><td>Allergy</td><td>Hospital setting</td></tr>
+
+<tr><td>111</td><td>Co-trimoxazole</td><td>Tablet</td><td>UTI, infections</td><td>Sulfamethoxazole + Trimethoprim</td><td>Rash</td><td>Avoid in allergy</td></tr>
+<tr><td>112</td><td>Norfloxacin</td><td>Tablet</td><td>UTI</td><td>Norfloxacin</td><td>Dizziness</td><td>Avoid misuse</td></tr>
+<tr><td>113</td><td>Ofloxacin</td><td>Tablet</td><td>Infections</td><td>Ofloxacin</td><td>Nausea</td><td>Doctor advice</td></tr>
+<tr><td>114</td><td>Levofloxacin</td><td>Tablet</td><td>Respiratory infection</td><td>Levofloxacin</td><td>Tendon pain</td><td>Avoid overuse</td></tr>
+<tr><td>115</td><td>Moxifloxacin</td><td>Tablet</td><td>Respiratory infection</td><td>Moxifloxacin</td><td>Dizziness</td><td>Doctor advice</td></tr>
+
+<tr><td>116</td><td>Ketorolac</td><td>Tablet</td><td>Severe pain</td><td>Ketorolac</td><td>Gastric irritation</td><td>Short-term use</td></tr>
+<tr><td>117</td><td>Tramadol</td><td>Tablet</td><td>Moderate pain</td><td>Tramadol</td><td>Dizziness</td><td>Avoid dependence</td></tr>
+<tr><td>118</td><td>Codeine</td><td>Tablet</td><td>Pain, cough</td><td>Codeine</td><td>Drowsiness</td><td>Prescription only</td></tr>
+<tr><td>119</td><td>Morphine</td><td>Injection</td><td>Severe pain</td><td>Morphine</td><td>Respiratory depression</td><td>Hospital use</td></tr>
+<tr><td>120</td><td>Fentanyl</td><td>Injection</td><td>Severe pain</td><td>Fentanyl</td><td>Breathing issues</td><td>Strict supervision</td></tr>
+
+<tr><td>121</td><td>Warfarin</td><td>Tablet</td><td>Blood thinning</td><td>Warfarin</td><td>Bleeding</td><td>INR monitoring</td></tr>
+<tr><td>122</td><td>Heparin</td><td>Injection</td><td>Blood thinning</td><td>Heparin</td><td>Bleeding</td><td>Hospital use</td></tr>
+<tr><td>123</td><td>Enoxaparin</td><td>Injection</td><td>Clot prevention</td><td>Enoxaparin</td><td>Bruising</td><td>Medical advice</td></tr>
+<tr><td>124</td><td>Apixaban</td><td>Tablet</td><td>Clot prevention</td><td>Apixaban</td><td>Bleeding</td><td>Doctor advice</td></tr>
+<tr><td>125</td><td>Rivaroxaban</td><td>Tablet</td><td>Blood clots</td><td>Rivaroxaban</td><td>Bleeding</td><td>Medical supervision</td></tr>
+
+<tr><td>126</td><td>Levothyroxine</td><td>Tablet</td><td>Hypothyroidism</td><td>Levothyroxine</td><td>Palpitations</td><td>Regular monitoring</td></tr>
+<tr><td>127</td><td>Carbimazole</td><td>Tablet</td><td>Hyperthyroidism</td><td>Carbimazole</td><td>Rash</td><td>Blood tests needed</td></tr>
+<tr><td>128</td><td>Propylthiouracil</td><td>Tablet</td><td>Hyperthyroidism</td><td>PTU</td><td>Liver toxicity</td><td>Doctor supervision</td></tr>
+<tr><td>129</td><td>Desmopressin</td><td>Tablet</td><td>Diabetes insipidus</td><td>Desmopressin</td><td>Headache</td><td>Monitor sodium</td></tr>
+<tr><td>130</td><td>Hydrochlorothiazide</td><td>Tablet</td><td>High BP</td><td>HCTZ</td><td>Low potassium</td><td>Electrolyte check</td></tr>
+
+<tr><td>131</td><td>Furosemide</td><td>Tablet</td><td>Edema</td><td>Furosemide</td><td>Dehydration</td><td>Monitor electrolytes</td></tr>
+<tr><td>132</td><td>Spironolactone</td><td>Tablet</td><td>Heart failure</td><td>Spironolactone</td><td>High potassium</td><td>Blood tests needed</td></tr>
+<tr><td>133</td><td>Mannitol</td><td>Injection</td><td>Raised ICP</td><td>Mannitol</td><td>Electrolyte imbalance</td><td>Hospital use</td></tr>
+<tr><td>134</td><td>Acetazolamide</td><td>Tablet</td><td>Glaucoma</td><td>Acetazolamide</td><td>Tingling</td><td>Medical advice</td></tr>
+<tr><td>135</td><td>Timolol</td><td>Eye drops</td><td>Glaucoma</td><td>Timolol</td><td>Eye irritation</td><td>Doctor advice</td></tr>
+
+<tr><td>136</td><td>Latanoprost</td><td>Eye drops</td><td>Glaucoma</td><td>Latanoprost</td><td>Eye redness</td><td>Doctor advice</td></tr>
+<tr><td>137</td><td>Atropine</td><td>Eye drops</td><td>Eye examination</td><td>Atropine</td><td>Blurred vision</td><td>Temporary effect</td></tr>
+<tr><td>138</td><td>Pilocarpine</td><td>Eye drops</td><td>Glaucoma</td><td>Pilocarpine</td><td>Headache</td><td>Doctor advice</td></tr>
+<tr><td>139</td><td>Artificial Tears</td><td>Eye drops</td><td>Dry eyes</td><td>Lubricants</td><td>Rare</td><td>External use</td></tr>
+<tr><td>140</td><td>Cyclosporine</td><td>Eye drops</td><td>Dry eye disease</td><td>Cyclosporine</td><td>Burning sensation</td><td>Medical advice</td></tr>
+
+<tr><td>141</td><td>Metoprolol XL</td><td>Tablet</td><td>Heart disease</td><td>Metoprolol</td><td>Fatigue</td><td>Do not stop suddenly</td></tr>
+<tr><td>142</td><td>Ivabradine</td><td>Tablet</td><td>Heart failure</td><td>Ivabradine</td><td>Visual flashes</td><td>Doctor advice</td></tr>
+<tr><td>143</td><td>Amiodarone</td><td>Tablet</td><td>Arrhythmia</td><td>Amiodarone</td><td>Thyroid issues</td><td>Regular tests</td></tr>
+<tr><td>144</td><td>Diltiazem</td><td>Tablet</td><td>Angina</td><td>Diltiazem</td><td>Bradycardia</td><td>Doctor supervision</td></tr>
+<tr><td>145</td><td>Verapamil</td><td>Tablet</td><td>Arrhythmia</td><td>Verapamil</td><td>Constipation</td><td>Medical advice</td></tr>
+
+<tr><td>146</td><td>Ondansetron ODT</td><td>Tablet</td><td>Nausea</td><td>Ondansetron</td><td>Headache</td><td>Doctor advice</td></tr>
+<tr><td>147</td><td>Esomeprazole</td><td>Tablet</td><td>GERD</td><td>Esomeprazole</td><td>Nausea</td><td>Short-term use</td></tr>
+<tr><td>148</td><td>Lansoprazole</td><td>Tablet</td><td>Acidity</td><td>Lansoprazole</td><td>Diarrhea</td><td>Doctor advice</td></tr>
+<tr><td>149</td><td>Sucralfate</td><td>Tablet</td><td>Ulcer</td><td>Sucralfate</td><td>Constipation</td><td>Timing important</td></tr>
+<tr><td>150</td><td>Misoprostol</td><td>Tablet</td><td>Ulcer prevention</td><td>Misoprostol</td><td>Diarrhea</td><td>Pregnancy warning</td></tr>
+
+<tr><td>151</td><td>Meclizine</td><td>Tablet</td><td>Vertigo</td><td>Meclizine</td><td>Drowsiness</td><td>Avoid driving</td></tr>
+<tr><td>152</td><td>Betahistine</td><td>Tablet</td><td>Vertigo</td><td>Betahistine</td><td>Headache</td><td>Doctor advice</td></tr>
+<tr><td>153</td><td>Dimethyl Fumarate</td><td>Tablet</td><td>Multiple sclerosis</td><td>Dimethyl fumarate</td><td>Flushing</td><td>Medical supervision</td></tr>
+<tr><td>154</td><td>Gabapentin</td><td>Tablet</td><td>Nerve pain</td><td>Gabapentin</td><td>Drowsiness</td><td>Avoid sudden stop</td></tr>
+<tr><td>155</td><td>Pregabalin</td><td>Capsule</td><td>Nerve pain</td><td>Pregabalin</td><td>Dizziness</td><td>Doctor advice</td></tr>
+
+<tr><td>156</td><td>Baclofen</td><td>Tablet</td><td>Muscle spasm</td><td>Baclofen</td><td>Weakness</td><td>Avoid sudden stop</td></tr>
+<tr><td>157</td><td>Tizanidine</td><td>Tablet</td><td>Muscle spasm</td><td>Tizanidine</td><td>Drowsiness</td><td>Doctor advice</td></tr>
+<tr><td>158</td><td>Allopurinol</td><td>Tablet</td><td>Gout</td><td>Allopurinol</td><td>Rash</td><td>Hydration needed</td></tr>
+<tr><td>159</td><td>Febuxostat</td><td>Tablet</td><td>Gout</td><td>Febuxostat</td><td>Nausea</td><td>Medical advice</td></tr>
+<tr><td>160</td><td>Colchicine</td><td>Tablet</td><td>Gout</td><td>Colchicine</td><td>Diarrhea</td><td>Avoid overdose</td></tr>
+
+<tr><td>161</td><td>Methotrexate</td><td>Tablet</td><td>Autoimmune disease</td><td>Methotrexate</td><td>Nausea</td><td>Weekly dosing only</td></tr>
+<tr><td>162</td><td>Azathioprine</td><td>Tablet</td><td>Autoimmune disease</td><td>Azathioprine</td><td>Infection risk</td><td>Blood monitoring</td></tr>
+<tr><td>163</td><td>Cyclosporine</td><td>Capsule</td><td>Immunosuppression</td><td>Cyclosporine</td><td>Kidney issues</td><td>Medical supervision</td></tr>
+<tr><td>164</td><td>Mycophenolate</td><td>Tablet</td><td>Transplant care</td><td>Mycophenolate</td><td>Diarrhea</td><td>Doctor advice</td></tr>
+<tr><td>165</td><td>Tacrolimus</td><td>Capsule</td><td>Transplant care</td><td>Tacrolimus</td><td>Tremors</td><td>Level monitoring</td></tr>
+
+<tr><td>166</td><td>Finasteride</td><td>Tablet</td><td>Hair loss</td><td>Finasteride</td><td>Hormonal effects</td><td>Pregnancy warning</td></tr>
+<tr><td>167</td><td>Tamsulosin</td><td>Tablet</td><td>Urinary symptoms</td><td>Tamsulosin</td><td>Dizziness</td><td>Postural hypotension</td></tr>
+<tr><td>168</td><td>Silodosin</td><td>Tablet</td><td>Urinary symptoms</td><td>Silodosin</td><td>Dizziness</td><td>Doctor advice</td></tr>
+<tr><td>169</td><td>Sildenafil</td><td>Tablet</td><td>Erectile dysfunction</td><td>Sildenafil</td><td>Headache</td><td>Avoid nitrates</td></tr>
+<tr><td>170</td><td>Tadalafil</td><td>Tablet</td><td>Erectile dysfunction</td><td>Tadalafil</td><td>Back pain</td><td>Doctor advice</td></tr>
+
+<tr><td>171</td><td>Ethambutol</td><td>Tablet</td><td>Tuberculosis</td><td>Ethambutol</td><td>Vision changes</td><td>Eye monitoring</td></tr>
+<tr><td>172</td><td>Isoniazid</td><td>Tablet</td><td>Tuberculosis</td><td>Isoniazid</td><td>Liver toxicity</td><td>Avoid alcohol</td></tr>
+<tr><td>173</td><td>Rifampicin</td><td>Capsule</td><td>Tuberculosis</td><td>Rifampicin</td><td>Orange urine</td><td>Drug interactions</td></tr>
+<tr><td>174</td><td>Pyrazinamide</td><td>Tablet</td><td>Tuberculosis</td><td>Pyrazinamide</td><td>Joint pain</td><td>Liver monitoring</td></tr>
+<tr><td>175</td><td>Streptomycin</td><td>Injection</td><td>Tuberculosis</td><td>Streptomycin</td><td>Hearing loss</td><td>Medical supervision</td></tr>
+
+<tr><td>176</td><td>BCG Vaccine</td><td>Injection</td><td>Tuberculosis prevention</td><td>BCG</td><td>Local swelling</td><td>Trained staff only</td></tr>
+<tr><td>177</td><td>Influenza Vaccine</td><td>Injection</td><td>Flu prevention</td><td>Inactivated virus</td><td>Soreness</td><td>Seasonal use</td></tr>
+<tr><td>178</td><td>Hepatitis B Vaccine</td><td>Injection</td><td>Hepatitis prevention</td><td>HBsAg</td><td>Mild fever</td><td>Immunization schedule</td></tr>
+<tr><td>179</td><td>Tetanus Toxoid</td><td>Injection</td><td>Tetanus prevention</td><td>Tetanus toxoid</td><td>Pain at site</td><td>Booster required</td></tr>
+<tr><td>180</td><td>Rabies Vaccine</td><td>Injection</td><td>Rabies prevention</td><td>Rabies antigen</td><td>Local pain</td><td>Urgent schedule</td></tr>
+
+<tr><td>181</td><td>Adrenaline</td><td>Injection</td><td>Anaphylaxis</td><td>Epinephrine</td><td>Palpitations</td><td>Emergency use</td></tr>
+<tr><td>182</td><td>Noradrenaline</td><td>Injection</td><td>Shock</td><td>Norepinephrine</td><td>Arrhythmia</td><td>ICU use</td></tr>
+<tr><td>183</td><td>Dopamine</td><td>Injection</td><td>Shock</td><td>Dopamine</td><td>Tachycardia</td><td>ICU use</td></tr>
+<tr><td>184</td><td>Dobutamine</td><td>Injection</td><td>Heart failure</td><td>Dobutamine</td><td>Palpitations</td><td>Hospital use</td></tr>
+<tr><td>185</td><td>Vasopressin</td><td>Injection</td><td>Shock</td><td>Vasopressin</td><td>Ischemia</td><td>ICU supervision</td></tr>
+
+<tr><td>186</td><td>Insulin Glargine</td><td>Injection</td><td>Diabetes</td><td>Insulin glargine</td><td>Low sugar</td><td>Medical supervision</td></tr>
+<tr><td>187</td><td>Insulin Lispro</td><td>Injection</td><td>Diabetes</td><td>Insulin lispro</td><td>Hypoglycemia</td><td>Doctor guidance</td></tr>
+<tr><td>188</td><td>Empagliflozin</td><td>Tablet</td><td>Diabetes</td><td>Empagliflozin</td><td>UTI risk</td><td>Hydration needed</td></tr>
+<tr><td>189</td><td>Dapagliflozin</td><td>Tablet</td><td>Diabetes</td><td>Dapagliflozin</td><td>Genital infection</td><td>Doctor advice</td></tr>
+<tr><td>190</td><td>Acarbose</td><td>Tablet</td><td>Diabetes</td><td>Acarbose</td><td>Flatulence</td><td>Diet control</td></tr>
+
+<tr><td>191</td><td>Pioglitazone</td><td>Tablet</td><td>Diabetes</td><td>Pioglitazone</td><td>Weight gain</td><td>Heart caution</td></tr>
+<tr><td>192</td><td>Linagliptin</td><td>Tablet</td><td>Diabetes</td><td>Linagliptin</td><td>Nasopharyngitis</td><td>Doctor advice</td></tr>
+<tr><td>193</td><td>Vildagliptin</td><td>Tablet</td><td>Diabetes</td><td>Vildagliptin</td><td>Dizziness</td><td>Liver monitoring</td></tr>
+<tr><td>194</td><td>Saxagliptin</td><td>Tablet</td><td>Diabetes</td><td>Saxagliptin</td><td>Headache</td><td>Medical advice</td></tr>
+<tr><td>195</td><td>Teneligliptin</td><td>Tablet</td><td>Diabetes</td><td>Teneligliptin</td><td>Nausea</td><td>Doctor advice</td></tr>
+
+<tr><td>196</td><td>Glucosamine</td><td>Tablet</td><td>Joint health</td><td>Glucosamine</td><td>Stomach upset</td><td>Food supplement</td></tr>
+<tr><td>197</td><td>Chondroitin</td><td>Tablet</td><td>Joint health</td><td>Chondroitin</td><td>Nausea</td><td>Supplement use</td></tr>
+<tr><td>198</td><td>Omega-3 Fatty Acids</td><td>Capsule</td><td>Heart health</td><td>EPA + DHA</td><td>Fishy burps</td><td>Blood thinner caution</td></tr>
+<tr><td>199</td><td>Probiotics</td><td>Capsule</td><td>Gut health</td><td>Live cultures</td><td>Bloating</td><td>Store properly</td></tr>
+<tr><td>200</td><td>Multivitamin</td><td>Tablet</td><td>Nutritional support</td><td>Mixed vitamins</td><td>Rare</td><td>Avoid excess</td></tr>
+
+
+</tbody>
+</table>
+
+<div class="warning">
+<strong>⚠ Medical Disclaimer:</strong><br>
+This website is for <b>educational purposes only</b>.  
+Do not self-medicate or take medicines without professional advice.  
+Improper use may cause liver, kidney, or other organ damage.
+</div>
+
+</section>
+
+<footer>
+© 2025 BioFusion | Medical Awareness Website
+</footer>
+
+</body>
+</html>
